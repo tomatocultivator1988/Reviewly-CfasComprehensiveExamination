@@ -1,0 +1,13 @@
+⚠ The "middleware" file convention is deprecated. Please use "proxy" instead. Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+Error: fetch failed
+    at context.fetch (C:\Users\Hi\Downloads\ExaminationSystem\node_modules\next\dist\server\web\sandbox\context.js:321:60)
+    at C:\Users\Hi\Downloads\ExaminationSystem\.next\dev\server\edge\chunks\node_modules_@supabase_auth-js_dist_module_08zxyu.._.js:585:23
+    at _handleRequest (C:\Users\Hi\Downloads\ExaminationSystem\.next\dev\server\edge\chunks\node_modules_@supabase_auth-js_dist_module_08zxyu.._.js:962:24)
+    at _request (C:\Users\Hi\Downloads\ExaminationSystem\.next\dev\server\edge\chunks\node_modules_@supabase_auth-js_dist_module_08zxyu.._.js:949:24)
+    at C:\Users\Hi\Downloads\ExaminationSystem\.next\dev\server\edge\chunks\node_modules_@supabase_auth-js_dist_module_08zxyu.._.js:6235:225
+    at SupabaseAuthClient._useSession (C:\Users\Hi\Downloads\ExaminationSystem\.next\dev\server\edge\chunks\node_modules_@supabase_auth-js_dist_module_08zxyu.._.js:6035:26)
+    at async SupabaseAuthClient._getUser (C:\Users\Hi\Downloads\ExaminationSystem\.next\dev\server\edge\chunks\node_modules_@supabase_auth-js_dist_module_08zxyu.._.js:6220:20)
+    at async C:\Users\Hi\Downloads\ExaminationSystem\.next\dev\server\edge\chunks\node_modules_@supabase_auth-js_dist_module_08zxyu.._.js:6204:20
+    at async C:\Users\Hi\Downloads\ExaminationSystem\.next\dev\server\edge\chunks\node_modules_@supabase_auth-js_dist_module_08zxyu.._.js:5983:28 {
+  
+}

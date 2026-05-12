@@ -1,0 +1,59 @@
+1. Which HTTP status code means "Not Found"?
+A. 200
+B. 301
+**C. 404
+D. 500
+
+2. What does HTML stand for?
+**A. Hyper Text Markup Language
+B. High Transfer Markup Language
+C. Hyperlink Text Making Language
+D. Home Tool Markup Language
+
+3. In SQL, which keyword filters rows before grouping?
+A. HAVING
+**B. WHERE
+C. ORDER BY
+D. GROUP BY
+
+4. Which of these is a JavaScript runtime commonly used on servers?
+A. Java
+**B. Node.js
+C. Apache
+D. MySQL
+
+5. CSS is mainly used to control what aspect of a webpage?
+A. Database queries
+B. Server routing
+**C. Look and layout (styles)
+D. User authentication
+
+6. A primary key in a relational table must be:
+A. Optional
+**B. Unique for each row
+C. Always a string
+D. Shared across tables
+
+7. Which protocol is typically used for secure web traffic?
+A. FTP
+B. HTTP
+**C. HTTPS
+D. SMTP
+
+8. In Git, what command creates a new branch and switches to it?
+A. git branch new-name
+**B. git checkout -b new-name
+C. git clone new-name
+D. git push new-name
+
+9. JSON is a format for storing and exchanging:
+A. Binary images only
+**B. Structured data as text
+C. Video streams
+D. Compiled programs
+
+10. What does API stand for?
+**A. Application Programming Interface
+B. Automated Program Installation
+C. Advanced Parsing Instruction
+D. Application Process Index
