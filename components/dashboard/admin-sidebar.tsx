@@ -43,6 +43,7 @@ export function AdminSidebar({ active, displayName }: AdminSidebarProps) {
           return (
             <Link
               key={item.key}
+              prefetch={false}
               href={item.href}
               className={
                 "flex h-12 items-center gap-4 rounded-xl px-4 text-sm font-bold transition " +

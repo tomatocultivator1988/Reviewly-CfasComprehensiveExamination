@@ -70,6 +70,7 @@ function MetricCard({ icon: Icon, badge, badgeClassName, dotClassName, value, la
 function ActionCard({ icon: Icon, iconClassName, iconWrapClassName, label, value, note, href }: ActionCardProps) {
   return (
     <Link
+      prefetch={false}
       href={href}
       className="group flex min-h-[150px] items-center gap-4 rounded-2xl bg-white px-6 shadow-[0_10px_24px_rgba(15,23,42,0.06)] ring-1 ring-black/[0.03] transition hover:-translate-y-0.5 hover:shadow-[0_16px_28px_rgba(15,23,42,0.08)]"
     >
@@ -113,7 +114,7 @@ export default async function InstructorDashboardPage() {
     { count: totalUsersCount },
     { count: totalAttemptsCount },
     { count: recentSubmissionsCount },
-    { data: scoreRows },
+    { data: recentScoreRows },
   ] = await Promise.all([
     supabase.from("exams").select("id", { count: "exact", head: true }),
     supabase.from("exams").select("id", { count: "exact", head: true }).eq("is_published", true),
@@ -125,7 +126,13 @@ export default async function InstructorDashboardPage() {
       .select("id", { count: "exact", head: true })
       .not("submitted_at", "is", null)
       .gte("submitted_at", sinceYesterday),
-    supabase.from("attempts").select("score, max_score").not("score", "is", null).not("max_score", "is", null),
+    supabase
+      .from("attempts")
+      .select("score, max_score")
+      .not("score", "is", null)
+      .not("max_score", "is", null)
+      .order("submitted_at", { ascending: false })
+      .limit(250),
   ])
 
   const totalExams = totalExamsCount ?? 0
@@ -135,12 +142,12 @@ export default async function InstructorDashboardPage() {
   const totalAttempts = totalAttemptsCount ?? 0
   const recentSubmissions = recentSubmissionsCount ?? 0
   const averageScore =
-    scoreRows && scoreRows.length > 0
-      ? scoreRows.reduce((sum, row) => {
+    recentScoreRows && recentScoreRows.length > 0
+      ? recentScoreRows.reduce((sum, row) => {
           const score = Number(row.score ?? 0)
           const maxScore = Number(row.max_score ?? 0)
           return sum + (maxScore > 0 ? (score / maxScore) * 100 : 0)
-        }, 0) / scoreRows.length
+        }, 0) / recentScoreRows.length
       : 0
 
   const displayName =
@@ -168,7 +175,7 @@ export default async function InstructorDashboardPage() {
           <section className="mt-12">
             <div className="flex items-center justify-between">
               <h2 className="text-[28px] font-bold tracking-tight">Overview</h2>
-              <Link href="/dashboard/instructor/exams" className="inline-flex items-center gap-1 text-sm font-bold text-[#007aff]">
+              <Link prefetch={false} href="/dashboard/instructor/exams" className="inline-flex items-center gap-1 text-sm font-bold text-[#007aff]">
                 View All
                 <ChevronRight className="h-4 w-4" aria-hidden />
               </Link>
@@ -213,7 +220,7 @@ export default async function InstructorDashboardPage() {
           <section className="mt-12">
             <div className="flex items-center justify-between">
               <h2 className="text-[28px] font-bold tracking-tight">Recent Activity</h2>
-              <Link href="/dashboard/instructor/exams" className="inline-flex items-center gap-1 text-sm font-bold text-[#007aff]">
+              <Link prefetch={false} href="/dashboard/instructor/exams" className="inline-flex items-center gap-1 text-sm font-bold text-[#007aff]">
                 View All
                 <ChevronRight className="h-4 w-4" aria-hidden />
               </Link>
@@ -251,9 +258,9 @@ export default async function InstructorDashboardPage() {
                 icon={Zap}
                 iconWrapClassName="bg-[#f3defb]"
                 iconClassName="text-[#bf5af2]"
-                label="Average Score"
+                label="Recent Average"
                 value={percent(averageScore)}
-                note="Across all exams"
+                note="Based on latest 250 submissions"
                 href="/dashboard/instructor/scores"
               />
             </div>
